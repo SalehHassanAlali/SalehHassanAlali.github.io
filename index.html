@@ -1,104 +1,806 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl">
+<html lang="ar" dir="rtl" class="scroll-smooth">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Saleh Hassan Alali | معرض أعمالي</title>
-<style>
-  *{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Tahoma,sans-serif}
-  body{background:#f6f7fb;color:#111}
-  header{background:#111827;color:#fff;padding:50px 20px;text-align:center}
-  header h1{font-size:32px;margin-bottom:10px}
-  header p{color:#cbd5e1;font-size:17px}
-  .btn{display:inline-block;margin-top:20px;background:#2563eb;color:#fff;padding:12px 25px;border-radius:999px;text-decoration:none;font-weight:bold}
-  .container{max-width:900px;margin:auto;padding:30px 20px}
-  .card{background:#fff;padding:25px;border-radius:16px;margin-bottom:20px;box-shadow:0 4px 15px rgba(0,0,0,0.06)}
-  .card h2{margin-bottom:10px}
-  .card p{color:#555;line-height:1.7}
-  .tag{display:inline-block;background:#eef2ff;color:#2563eb;padding:5px 12px;border-radius:999px;font-size:13px;margin:5px 3px}
-  .projects{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-  .project{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 15px rgba(0,0,0,0.06)}
-  .project img{width:100%;height:180px;object-fit:cover;background:#ddd}
-  .project div{padding:20px}
-  .project h3{margin-bottom:8px}
-  .project p{color:#555;font-size:14px;line-height:1.6}
-  .project a{display:inline-block;margin-top:12px;color:#2563eb;font-weight:bold;text-decoration:none}
-  footer{text-align:center;padding:25px;color:#777;font-size:14px}
-  @media(max-width:600px){.projects{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>صالح بن حسن العلي | بوابة الأعمال والإنجازات التربوية</title>
+  <meta name="description" content="الموقع الرسمي للمعلم صالح بن حسن العلي — معلم دراسات اجتماعية وجغرافيا، مدرب موهبة، معلم معتمد من Google Gemini Educator، ومؤسس قناة المعلم صالح العلي التعليمية." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@600;700;800;900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            ivory: '#FAF8F3',
+            parchment: '#F3EFE6',
+            sand: '#E5DEC9',
+            emeraldEdu: {
+              DEFAULT: '#0F5132',
+              light: '#196F47',
+              dark: '#0A3622',
+              soft: '#E7F3EC',
+            },
+            ochre: {
+              DEFAULT: '#C58B2A',
+              light: '#E2B35A',
+              soft: '#FDF5E6',
+            },
+            terracotta: '#B85334',
+            ink: '#1C2421',
+            muted: '#52605A',
+            night: {
+              bg: '#101714',
+              card: '#16201C',
+              border: '#24352E',
+            }
+          },
+          fontFamily: {
+            display: ['Cairo', 'sans-serif'],
+            sans: ['"IBM Plex Sans Arabic"', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+          },
+          boxShadow: {
+            editorial: '0 10px 30px -12px rgba(15, 81, 50, 0.10)',
+            cardHover: '0 18px 36px -14px rgba(15, 81, 50, 0.16)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'IBM Plex Sans Arabic', sans-serif;
+      background-color: #FAF8F3;
+      color: #1C2421;
+    }
+    .dark body {
+      background-color: #101714;
+      color: #F3F4F1;
+    }
+    .bg-dot-pattern {
+      background-image: radial-gradient(rgba(15, 81, 50, 0.10) 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .dark .bg-dot-pattern {
+      background-image: radial-gradient(rgba(226, 179, 90, 0.12) 1px, transparent 1px);
+    }
+    .editorial-underline {
+      position: relative;
+      display: inline-block;
+    }
+    .editorial-underline::after {
+      content: '';
+      position: absolute;
+      right: 0;
+      bottom: 4px;
+      width: 100%;
+      height: 10px;
+      background: rgba(197, 139, 42, 0.25);
+      z-index: -1;
+      border-radius: 4px;
+    }
+    .stage-pill.active {
+      background-color: #0F5132;
+      color: #FFFFFF;
+      border-color: #0F5132;
+    }
+    .dark .stage-pill.active {
+      background-color: #C58B2A;
+      color: #101714;
+      border-color: #C58B2A;
+    }
+    .pillar-btn.active {
+      background-color: #0F5132;
+      color: #FFFFFF;
+      border-color: #0F5132;
+      box-shadow: 0 8px 20px -8px rgba(15, 81, 50, 0.35);
+    }
+    .dark .pillar-btn.active {
+      background-color: #196F47;
+      border-color: #2A8A5D;
+    }
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-6px); }
+    }
+    .animate-float {
+      animation: floatSlow 5.5s ease-in-out infinite;
+    }
+  </style>
 </head>
-<body>
+<body class="bg-ivory dark:bg-night-bg text-ink dark:text-stone-100 antialiased selection:bg-ochre/30">
 
-<header>
-  <h1>صالح حسن العلي</h1>
-  <p>مطور | مهتم بالتعليم والرياضيات والتقنية</p>
-  <a class="btn" href="https://github.com/SalehHassanAlali" target="_blank">حسابي على GitHub</a>
-  <a class="btn" style="background:#fff;color:#111" href="https://www.linkedin.com/in/saleh8alali" target="_blank">لينكدإن</a>
-</header>
+  <!-- الشريط العلوي -->
+  <header class="sticky top-0 z-50 backdrop-blur-md bg-ivory/90 dark:bg-night-bg/90 border-b border-sand dark:border-night-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+      <a href="#top" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-emeraldEdu text-white flex items-center justify-center font-display font-extrabold text-lg shadow-sm group-hover:bg-emeraldEdu-light transition">
+          ص
+        </div>
+        <div class="leading-tight">
+          <div class="font-display font-bold text-base text-ink dark:text-white">صالح بن حسن العلي</div>
+          <div class="text-xs text-muted dark:text-stone-400">معلم ومصمم محتوى تعليمي رقمي</div>
+        </div>
+      </a>
 
-<div class="container">
-  <div class="card">
-    <h2>من أنا؟</h2>
-    <p>أهلاً فيك في معرض أعمالي. هنا أعرض مشاريعي وإنجازاتي بشكل مختصر. هدفي أبني أدوات تساعد المعلمين والطلاب وتسهل التعلم.</p>
-    <br>
-    <span class="tag">HTML</span>
-    <span class="tag">CSS</span>
-    <span class="tag">JavaScript</span>
-    <span class="tag">Python</span>
-    <span class="tag">GitHub</span>
-  </div>
+      <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-muted dark:text-stone-300">
+        <a href="#about" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">الرسالة التربوية</a>
+        <a href="#works" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">أعمالي وسلاسلي</a>
+        <a href="#bag" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">حقيبة الطالب</a>
+        <a href="#analytics" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">الأثر بالأرقام</a>
+        <a href="#journey" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">المسيرة والإنجازات</a>
+      </nav>
 
-  <h2 style="margin-bottom:15px">مشاريعي</h2>
-
-  <div class="projects">
-    <div class="project">
-      <img src="https://via.placeholder.com/600x300" alt="مشروع 1">
-      <div>
-        <h3>مشروع تجريبي 1</h3>
-        <p>شرح مختصر للمشروع، وش يسوي، ومن يستفيد منه.</p>
-        <a href="https://github.com/SalehHassanAlali" target="_blank">عرض على GitHub ←</a>
+      <div class="flex items-center gap-2">
+        <button id="themeToggle" type="button" aria-label="تبديل المظهر" class="p-2.5 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-muted dark:text-ochre-light hover:border-emeraldEdu transition">
+          <i data-lucide="moon" class="w-4 h-4 block dark:hidden"></i>
+          <i data-lucide="sun" class="w-4 h-4 hidden dark:block"></i>
+        </button>
+        <a href="https://www.youtube.com/@SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="hidden sm:inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emeraldEdu hover:bg-emeraldEdu-light text-white text-sm font-semibold transition shadow-sm">
+          <i data-lucide="play-circle" class="w-4 h-4"></i>
+          <span>قناة اليوتيوب</span>
+        </a>
+        <button id="mobileMenuBtn" type="button" aria-label="القائمة" class="md:hidden p-2.5 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-ink dark:text-white">
+          <i data-lucide="menu" class="w-5 h-5"></i>
+        </button>
       </div>
     </div>
 
-    <div class="project">
-      <img src="https://via.placeholder.com/600x300" alt="مشروع 2">
-      <div>
-        <h3>مشروع تجريبي 2</h3>
-        <p>شرح مختصر للمشروع الثاني، وش المشكلة اللي يحلها.</p>
-        <a href="https://github.com/SalehHassanAlali" target="_blank">عرض على GitHub ←</a>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-sand dark:border-night-border bg-white dark:bg-night-card px-4 py-3 space-y-2 text-sm font-medium">
+      <a href="#about" class="mobile-link block py-2 px-3 rounded-lg hover:bg-parchment dark:hover:bg-night-bg">الرسالة التربوية</a>
+      <a href="#works" class="mobile-link block py-2 px-3 rounded-lg hover:bg-parchment dark:hover:bg-night-bg">أعمالي وسلاسلي</a>
+      <a href="#bag" class="mobile-link block py-2 px-3 rounded-lg hover:bg-parchment dark:hover:bg-night-bg">حقيبة الطالب</a>
+      <a href="#analytics" class="mobile-link block py-2 px-3 rounded-lg hover:bg-parchment dark:hover:bg-night-bg">الأثر بالأرقام</a>
+      <a href="#journey" class="mobile-link block py-2 px-3 rounded-lg hover:bg-parchment dark:hover:bg-night-bg">المسيرة والإنجازات</a>
+    </div>
+  </header>
+
+  <!-- الواجهة الرئيسية -->
+  <section id="top" class="relative overflow-hidden bg-dot-pattern pt-10 pb-14 sm:pt-14 sm:pb-20 border-b border-sand dark:border-night-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex flex-wrap items-center gap-2 px-3.5 py-1.5 rounded-full bg-emeraldEdu-soft dark:bg-emeraldEdu/20 border border-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 text-xs sm:text-sm font-semibold">
+            <i data-lucide="award" class="w-4 h-4 text-ochre"></i>
+            <span>معلم معتمد من Google Gemini Educator • خبرة 9 سنوات في التعليم</span>
+          </div>
+
+          <h1 class="font-display font-black text-3xl sm:text-5xl leading-[1.28] text-ink dark:text-white">
+            أصمم <span class="editorial-underline">تجارب تعلم مرئية</span> تجمع بين أصالة التربية وذكاء التقنية
+          </h1>
+
+          <p class="text-base sm:text-lg text-muted dark:text-stone-300 leading-relaxed max-w-2xl">
+            أهلاً بك في بوابة أعمالي وإنجازاتي التربوية. أنا <strong class="text-ink dark:text-white">صالح بن حسن العلي</strong>، معلم دراسات اجتماعية وجغرافيا، ومؤسس <strong class="text-emeraldEdu dark:text-emerald-300">قناة المعلم صالح العلي التعليمية</strong>، أعمل على تبسيط المناهج السعودية وبناء حقائب تعليمية رقمية وأدوات ذكاء اصطناعي تخدم الطلاب وأولياء الأمور والمعلمين.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-3 pt-1">
+            <a href="https://www.youtube.com/@SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 px-5 py-3 rounded-xl bg-emeraldEdu hover:bg-emeraldEdu-light text-white font-semibold shadow-editorial transition">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+              <span>استكشف القناة (741+ فيديو)</span>
+            </a>
+            <a href="#works" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white dark:bg-night-card border border-sand dark:border-night-border hover:border-emeraldEdu text-ink dark:text-white font-semibold transition">
+              <i data-lucide="book-open" class="w-4 h-4 text-ochre"></i>
+              <span>تصفح السلاسل والأعمال</span>
+            </a>
+            <a href="https://github.com/SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-parchment dark:bg-night-card border border-sand dark:border-night-border hover:border-emeraldEdu text-muted dark:text-stone-200 font-medium transition">
+              <i data-lucide="github" class="w-4 h-4"></i>
+              <span>GitHub</span>
+            </a>
+            <a href="https://www.linkedin.com/in/saleh-alali/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-4 py-3 rounded-xl bg-parchment dark:bg-night-card border border-sand dark:border-night-border hover:border-emeraldEdu text-muted dark:text-stone-200 font-medium transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>LinkedIn</span>
+            </a>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5">
+          <div class="relative rounded-3xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 sm:p-6 shadow-editorial">
+            <div class="flex items-center justify-between mb-4 pb-3 border-b border-sand/70 dark:border-night-border">
+              <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-emeraldEdu"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-ochre"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-terracotta"></span>
+              </div>
+              <span class="text-xs font-semibold text-muted dark:text-stone-400">@SalehHassanAlali</span>
+            </div>
+
+            <svg viewBox="0 0 520 350" class="w-full h-auto rounded-2xl bg-ivory dark:bg-[#121C18]" role="img" aria-label="رسم توضيحي تربوي يعكس التعليم والجغرافيا والتقنية الرقمية">
+              <defs>
+                <linearGradient id="bgWarm" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#FAF8F3" />
+                  <stop offset="100%" stop-color="#EFE9DA" />
+                </linearGradient>
+                <linearGradient id="emeraldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#196F47" />
+                  <stop offset="100%" stop-color="#0A3622" />
+                </linearGradient>
+              </defs>
+              <rect width="520" height="350" rx="18" fill="url(#bgWarm)" />
+              <path d="M 38 290 L 38 115 A 70 70 0 0 1 178 115 L 178 290 Z" fill="#E7F3EC" opacity="0.7" />
+              <path d="M 355 290 L 355 135 A 60 60 0 0 1 475 135 L 475 290 Z" fill="#FDF5E6" opacity="0.85" />
+              <rect x="24" y="280" width="472" height="14" rx="7" fill="#0F5132" />
+              <rect x="44" y="294" width="432" height="6" rx="3" fill="#C58B2A" opacity="0.45" />
+              <g class="animate-float">
+                <circle cx="108" cy="145" r="52" fill="url(#emeraldGrad)" />
+                <path d="M 82 118 Q 102 108 122 122 Q 134 134 118 150 Q 104 162 88 148 Q 74 135 82 118 Z" fill="#E2B35A" opacity="0.9" />
+                <path d="M 118 156 Q 138 150 148 168 Q 140 184 122 178 Q 112 170 118 156 Z" fill="#E2B35A" opacity="0.85" />
+                <ellipse cx="108" cy="145" rx="68" ry="20" fill="none" stroke="#C58B2A" stroke-width="2.5" stroke-dasharray="6 5" transform="rotate(-18 108 145)" />
+                <path d="M 108 197 L 108 265 M 82 265 L 134 265" stroke="#B87E1E" stroke-width="6" stroke-linecap="round" />
+                <path d="M 74 108 A 58 58 0 0 0 142 184" fill="none" stroke="#C58B2A" stroke-width="4" stroke-linecap="round" />
+              </g>
+              <g transform="translate(185, 78)">
+                <rect x="0" y="0" width="215" height="145" rx="16" fill="#0A3622" />
+                <rect x="9" y="9" width="197" height="127" rx="10" fill="#145335" />
+                <line x1="25" y1="36" x2="115" y2="36" stroke="#E2B35A" stroke-width="4" stroke-linecap="round" opacity="0.9" />
+                <line x1="25" y1="50" x2="88" y2="50" stroke="#FAF8F3" stroke-width="3" stroke-linecap="round" opacity="0.5" />
+                <circle cx="145" cy="70" r="28" fill="#B85334" />
+                <circle cx="145" cy="70" r="23" fill="#D16442" />
+                <polygon points="139,59 139,81 158,70" fill="#FAF8F3" />
+                <rect x="25" y="72" width="16" height="36" rx="4" fill="#E2B35A" />
+                <rect x="49" y="84" width="16" height="24" rx="4" fill="#FAF8F3" opacity="0.85" />
+                <rect x="73" y="64" width="16" height="44" rx="4" fill="#34D399" opacity="0.85" />
+                <rect x="24" y="120" width="167" height="5" rx="2.5" fill="#0A3622" />
+                <rect x="24" y="120" width="112" height="5" rx="2.5" fill="#E2B35A" />
+              </g>
+              <g transform="translate(195, 232)">
+                <path d="M 0 18 Q 48 4 98 18 L 98 48 Q 48 34 0 48 Z" fill="#FFFFFF" stroke="#0F5132" stroke-width="2.5" />
+                <path d="M 98 18 Q 148 4 196 18 L 196 48 Q 148 34 98 48 Z" fill="#FAF8F3" stroke="#0F5132" stroke-width="2.5" />
+                <line x1="20" y1="26" x2="78" y2="26" stroke="#C58B2A" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="20" y1="35" x2="66" y2="35" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" />
+                <line x1="118" y1="26" x2="176" y2="26" stroke="#0F5132" stroke-width="2.5" stroke-linecap="round" />
+                <line x1="118" y1="35" x2="162" y2="35" stroke="#9CA3AF" stroke-width="2" stroke-linecap="round" />
+              </g>
+              <g transform="translate(415, 212)">
+                <rect x="0" y="46" width="70" height="22" rx="4" fill="#0F5132" />
+                <rect x="8" y="53" width="42" height="4" rx="2" fill="#E2B35A" />
+                <rect x="5" y="24" width="62" height="22" rx="4" fill="#C58B2A" />
+                <rect x="14" y="32" width="34" height="4" rx="2" fill="#FAF8F3" />
+                <rect x="10" y="2" width="54" height="22" rx="4" fill="#B85334" />
+                <rect x="18" y="10" width="30" height="4" rx="2" fill="#FAF8F3" />
+              </g>
+              <g transform="translate(432, 92)">
+                <circle cx="0" cy="0" r="24" fill="#FFFFFF" stroke="#C58B2A" stroke-width="3" />
+                <polygon points="0,-16 5,0 0,16 -5,0" fill="#0F5132" />
+                <polygon points="0,-16 5,0 0,0 -5,0" fill="#B85334" />
+                <circle cx="0" cy="0" r="3" fill="#FAF8F3" />
+              </g>
+              <circle cx="48" cy="52" r="5" fill="#C58B2A" opacity="0.6" />
+              <circle cx="66" cy="52" r="3" fill="#0F5132" opacity="0.5" />
+              <circle cx="478" cy="48" r="6" fill="#0F5132" opacity="0.25" />
+            </svg>
+
+            <div class="mt-4 pt-3 border-t border-sand/70 dark:border-night-border flex items-center justify-between gap-3">
+              <p class="font-serif text-base sm:text-lg text-emeraldEdu dark:text-ochre-light italic">
+                «التعليم أثرٌ يمتد، والتقنية جسرٌ يقرّب المعرفة لكل طالب.»
+              </p>
+              <span class="shrink-0 text-xs px-2.5 py-1 rounded-full bg-ochre-soft dark:bg-ochre/20 text-ochre dark:text-ochre-light font-semibold">2017–2026</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- شريط الإحصاءات -->
+      <div class="mt-10 sm:mt-14 grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-muted dark:text-stone-400">قناة اليوتيوب التعليمية</span>
+            <i data-lucide="video" class="w-4 h-4 text-emeraldEdu dark:text-emerald-400"></i>
+          </div>
+          <div class="font-display font-black text-3xl text-emeraldEdu dark:text-white">+741</div>
+          <div class="text-xs text-muted dark:text-stone-400 mt-1">فيديو تعليمي وملخص مرئي</div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-muted dark:text-stone-400">مجتمع المتعلمين</span>
+            <i data-lucide="users" class="w-4 h-4 text-ochre"></i>
+          </div>
+          <div class="font-display font-black text-3xl text-ink dark:text-white">+558</div>
+          <div class="text-xs text-muted dark:text-stone-400 mt-1">مشترك من الطلاب وأولياء الأمور</div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-muted dark:text-stone-400">الخبرة الميدانية</span>
+            <i data-lucide="briefcase" class="w-4 h-4 text-emeraldEdu dark:text-emerald-400"></i>
+          </div>
+          <div class="font-display font-black text-3xl text-ink dark:text-white">9 سنوات</div>
+          <div class="text-xs text-muted dark:text-stone-400 mt-1">تدريس، تنسيق IB MYP، وتدريب موهبة</div>
+        </div>
+
+        <div class="rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 shadow-sm">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-xs font-semibold text-muted dark:text-stone-400">حقيبة الطالب الرقمية</span>
+            <i data-lucide="layers" class="w-4 h-4 text-terracotta"></i>
+          </div>
+          <div class="font-display font-black text-3xl text-ink dark:text-white">12 صفاً</div>
+          <div class="text-xs text-muted dark:text-stone-400 mt-1">تغطية منهجية من الابتدائي حتى الثانوي</div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="project">
-      <img src="https://via.placeholder.com/600x300" alt="مشروع 3">
-      <div>
-        <h3>شرح رياضيات أول ابتدائي</h3>
-        <p>سلسلة شروحات كاملة لمقرر الرياضيات للصف الأول الابتدائي.</p>
-        <a href="https://youtube.com/playlist?list=PLfEMfPpF3yJA" target="_blank">مشاهدة القائمة ←</a>
+  <!-- الرسالة التربوية -->
+  <section id="about" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold tracking-wider uppercase text-ochre">الرسالة التربوية</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink dark:text-white">
+            حين يلتقي الشغف التربوي بابتكار الأدوات الرقمية
+          </h2>
+          <p class="text-muted dark:text-stone-300 leading-relaxed">
+            على مدار 9 سنوات في الميدان التعليمي، عملت مع طلاب البرامج الوطنية والدولية (IB MYP) وبرامج الموهوبين (موهبة). قادني هذا المسار لبناء منظومة تعليمية مفتوحة تدمج الذكاء الاصطناعي في إعداد الملخصات المرئية، أوراق العمل التفاعلية، والاختبارات المقننة ليكون التعلم أوضح وأقرب لكل بيت.
+          </p>
+          <div class="flex flex-wrap gap-2 pt-2">
+            <span class="px-3 py-1.5 rounded-lg bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 text-xs font-semibold">الدراسات الاجتماعية والجغرافيا</span>
+            <span class="px-3 py-1.5 rounded-lg bg-ochre-soft dark:bg-ochre/20 text-ochre dark:text-ochre-light text-xs font-semibold">Google Gemini Educator</span>
+            <span class="px-3 py-1.5 rounded-lg bg-parchment dark:bg-night-card border border-sand dark:border-night-border text-ink dark:text-stone-200 text-xs font-semibold">IB MYP Service as Action</span>
+            <span class="px-3 py-1.5 rounded-lg bg-parchment dark:bg-night-card border border-sand dark:border-night-border text-ink dark:text-stone-200 text-xs font-semibold">مدرب موهبة</span>
+            <span class="px-3 py-1.5 rounded-lg bg-parchment dark:bg-night-card border border-sand dark:border-night-border text-ink dark:text-stone-200 text-xs font-semibold">NotebookLM &amp; Python</span>
+            <span class="px-3 py-1.5 rounded-lg bg-parchment dark:bg-night-card border border-sand dark:border-night-border text-ink dark:text-stone-200 text-xs font-semibold">HTML / CSS / JS</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 flex items-center justify-center mb-4">
+              <i data-lucide="clapperboard" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">إنتاج الشروحات المرئية والريلز</h3>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              تطوير شروحات منهجية متكاملة (16:9) ومقاطع ريلز تعليمية قصيرة (9:16) بالنظام المزدوج (بيكسار 3D وموشن جرافيك نظيف) مع التزام تام بالكتاب المدرسي.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-ochre-soft dark:bg-ochre/20 text-ochre flex items-center justify-center mb-4">
+              <i data-lucide="compass" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">تصميم المناهج والحقائب التفاعلية</h3>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              بناء خطط تدريسية دقيقة (45 دقيقة)، وأوراق عمل وفق هرم بلوم والذكاءات المتعددة، واختبارات قصيرة ونماذج إجابة جاهزة للمعلم والطالب.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 flex items-center justify-center mb-4">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">توظيف الذكاء الاصطناعي التربوي</h3>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              بناء مهارات وأتمتة سحابية باستخدام Gemini وNotebookLM وPython لتوليد شروحات وبودكاست تعليمي ومواد إثرائية عالية الدقة.
+            </p>
+          </div>
+
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="w-11 h-11 rounded-xl bg-ochre-soft dark:bg-ochre/20 text-ochre flex items-center justify-center mb-4">
+              <i data-lucide="graduation-cap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-display font-bold text-lg mb-2">القيادة الطلابية والمجتمعية</h3>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              تنسيق مشاريع الخدمة المجتمعية (IB MYP Service as Action) وتدريب الطلاب الموهوبين على التفكير الناقد والبحث العلمي.
+            </p>
+          </div>
+        </div>
       </div>
     </div>
+  </section>
 
-    <div class="project">
-      <img src="https://via.placeholder.com/600x300" alt="مشروع 4">
-      <div>
-        <h3>مشروع تجريبي 4</h3>
-        <p>اكتب هنا وصف مشروعك الرابع.</p>
-        <a href="https://github.com/SalehHassanAlali" target="_blank">عرض على GitHub ←</a>
+  <!-- الأعمال والسلاسل التعليمية -->
+  <section id="works" class="py-14 sm:py-20 bg-parchment/70 dark:bg-night-card/40 border-y border-sand dark:border-night-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-8">
+        <div class="space-y-2">
+          <span class="text-xs font-bold tracking-wider uppercase text-ochre">الأعمال والمشاريع التعليمية</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink dark:text-white">
+            السلاسل المرئية والمبادرات الرقمية
+          </h2>
+          <p class="text-sm sm:text-base text-muted dark:text-stone-300">
+            تصفح قوائم التشغيل الحقيقية من قناة اليوتيوب والمبادرات التقنية التربوية حسب المرحلة الدراسية.
+          </p>
+        </div>
+
+        <div class="relative w-full md:w-72">
+          <i data-lucide="search" class="w-4 h-4 text-muted absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+          <input id="workSearch" type="text" placeholder="ابحث بالمادة أو الصف..." class="w-full pr-10 pl-4 py-2.5 rounded-xl bg-white dark:bg-night-card border border-sand dark:border-night-border text-sm focus:outline-none focus:border-emeraldEdu dark:focus:border-ochre transition" />
+        </div>
+      </div>
+
+      <div id="stageFilters" class="flex flex-wrap gap-2 mb-8">
+        <button type="button" data-stage="all" class="stage-pill active px-4 py-2 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-sm font-semibold transition">الكل (14)</button>
+        <button type="button" data-stage="primary" class="stage-pill px-4 py-2 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-sm font-semibold text-muted dark:text-stone-300 hover:border-emeraldEdu transition">المرحلة الابتدائية</button>
+        <button type="button" data-stage="intermediate" class="stage-pill px-4 py-2 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-sm font-semibold text-muted dark:text-stone-300 hover:border-emeraldEdu transition">المرحلة المتوسطة</button>
+        <button type="button" data-stage="secondary" class="stage-pill px-4 py-2 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-sm font-semibold text-muted dark:text-stone-300 hover:border-emeraldEdu transition">المرحلة الثانوية</button>
+        <button type="button" data-stage="innovation" class="stage-pill px-4 py-2 rounded-xl border border-sand dark:border-night-border bg-white dark:bg-night-card text-sm font-semibold text-muted dark:text-stone-300 hover:border-emeraldEdu transition">الذكاء الاصطناعي والتقنية</button>
+      </div>
+
+      <div id="worksGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+      <div id="emptyWorks" class="hidden text-center py-12 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border">
+        <i data-lucide="search-x" class="w-10 h-10 text-muted mx-auto mb-3"></i>
+        <p class="font-display font-bold text-lg">لا توجد أعمال مطابقة لبحثك</p>
+        <p class="text-sm text-muted dark:text-stone-400 mt-1">جرّب مسح عبارة البحث أو اختيار تصنيف آخر.</p>
       </div>
     </div>
-  </div>
+  </section>
 
-  <div class="card" style="margin-top:25px">
-    <h2>إنجازاتي</h2>
-    <p>✅ أنجزت شرح مقرر الرياضيات كاملاً للصف الأول الابتدائي<br>
-    ✅ أبني مشاريع تعليمية وتقنية<br>
-    ✅ أشارك خبراتي مع المعلمين على لينكدإن</p>
-  </div>
-</div>
+  <!-- مستكشف حقيبة الطالب -->
+  <section id="bag" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-10 space-y-2">
+        <span class="text-xs font-bold tracking-wider uppercase text-ochre">مشروع منظومة المناهج (1–12)</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink dark:text-white">
+          هندسة «حقيبة الطالب التعليمية» في 7 مسارات متكاملة
+        </h2>
+        <p class="text-muted dark:text-stone-300">
+          منظومة منهجية متكاملة أعمل على تطويرها لتحويل كل كتاب مدرسي إلى حزمة تعلم متكاملة تخدم الطالب وولي الأمر والمعلم. انقر على أي مسار لاستعراض مخرجاته.
+        </p>
+      </div>
 
-<footer>
-  © 2026 Saleh Hassan Alali - جميع الحقوق محفوظة | <a href="https://github.com/SalehHassanAlali">github.com/SalehHassanAlali</a>
-</footer>
+      <div class="grid lg:grid-cols-12 gap-6 items-start">
+        <div id="pillarList" class="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-2.5"></div>
 
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-6 sm:p-8 shadow-editorial">
+          <div class="flex items-center justify-between gap-4 mb-5 pb-4 border-b border-sand dark:border-night-border">
+            <div class="flex items-center gap-3">
+              <div id="pillarIconWrap" class="w-12 h-12 rounded-2xl bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 flex items-center justify-center">
+                <i data-lucide="scissors" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <div id="pillarStepLabel" class="text-xs font-bold text-ochre">المسار 01</div>
+                <h3 id="pillarTitle" class="font-display font-extrabold text-xl text-ink dark:text-white"></h3>
+              </div>
+            </div>
+            <span id="pillarFormat" class="px-3 py-1 rounded-full bg-parchment dark:bg-night-bg border border-sand dark:border-night-border text-xs font-semibold text-muted dark:text-stone-300"></span>
+          </div>
+
+          <p id="pillarDesc" class="text-base text-muted dark:text-stone-300 leading-relaxed mb-6"></p>
+
+          <div class="space-y-3">
+            <div class="text-xs font-bold text-ink dark:text-stone-200 uppercase tracking-wide">أبرز المعايير التربوية المطبقة:</div>
+            <ul id="pillarBullets" class="space-y-2.5 text-sm text-ink dark:text-stone-200"></ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الرسم البياني للأثر التعليمي -->
+  <section id="analytics" class="py-14 sm:py-20 bg-parchment/70 dark:bg-night-card/40 border-y border-sand dark:border-night-border">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="grid lg:grid-cols-12 gap-8 items-center">
+        <div class="lg:col-span-5 space-y-4">
+          <span class="text-xs font-bold tracking-wider uppercase text-ochre">الأثر التعليمي بالأرقام</span>
+          <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink dark:text-white">
+            توزيع أبرز السلاسل المرئية في القناة
+          </h2>
+          <p class="text-muted dark:text-stone-300 leading-relaxed">
+            يعرض الرسم البياني حجم الدروس المنشورة في أبرز قوائم التشغيل الموثقة على قناة <strong class="text-ink dark:text-white">@SalehHassanAlali</strong>، بدءاً من تأسيس الصف الأول الابتدائي وحتى المرحلة المتوسطة والثانوية.
+          </p>
+
+          <div class="grid grid-cols-2 gap-3 pt-2">
+            <div class="p-4 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border">
+              <div class="text-xs text-muted dark:text-stone-400">أكبر سلسلة مكتملة</div>
+              <div class="font-display font-bold text-lg text-emeraldEdu dark:text-emerald-300 mt-1">رياضيات أول ابتدائي</div>
+              <div class="text-xs text-muted dark:text-stone-400">97 درساً مشروحاً</div>
+            </div>
+            <div class="p-4 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border">
+              <div class="text-xs text-muted dark:text-stone-400">أعلى مشاهدة فردية</div>
+              <div class="font-display font-bold text-lg text-ochre mt-1">الدولة الأموية</div>
+              <div class="text-xs text-muted dark:text-stone-400">+3.6 ألف مشاهدة</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 rounded-3xl bg-white dark:bg-night-card border border-sand dark:border-night-border p-5 sm:p-6 shadow-editorial">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="font-display font-bold text-base text-ink dark:text-white">عدد الفيديوهات في أبرز قوائم التشغيل</h3>
+            <span class="text-xs px-2.5 py-1 rounded-lg bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 font-semibold">بيانات قناة @SalehHassanAlali</span>
+          </div>
+          <div class="relative h-72 w-full">
+            <canvas id="playlistsChart"></canvas>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- الخط الزمني للمسيرة -->
+  <section id="journey" class="py-14 sm:py-20">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="max-w-2xl mb-12 space-y-2">
+        <span class="text-xs font-bold tracking-wider uppercase text-ochre">المسيرة التربوية والاعتمادات</span>
+        <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink dark:text-white">
+          محطات من العطاء التعليمي والإنجازات (2017 – 2026)
+        </h2>
+      </div>
+
+      <div class="relative border-r-2 border-sand dark:border-night-border pr-6 sm:pr-8 space-y-8">
+        <div class="relative">
+          <span class="absolute -right-[33px] sm:-right-[41px] top-1.5 w-4 h-4 rounded-full bg-ochre ring-4 ring-ivory dark:ring-night-bg"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">معلم معتمد من Google for Education (Gemini Educator) وتوسيع المنظومة الرقمية</h3>
+              <span class="px-3 py-1 rounded-full bg-ochre-soft dark:bg-ochre/20 text-ochre dark:text-ochre-light text-xs font-bold">2026</span>
+            </div>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              الحصول على اعتماد Google Gemini Educator، وتجاوز قناة اليوتيوب التعليمية 741 فيديو تعليمي، وتطوير منظومة «حقيبة الطالب التعليمية» للمناهج السعودية ومصنع الريلز التعليمي بالنظام المزدوج.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -right-[33px] sm:-right-[41px] top-1.5 w-4 h-4 rounded-full bg-emeraldEdu ring-4 ring-ivory dark:ring-night-bg"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">معلم دراسات اجتماعية — مدارس الرياض (حي الملقا)</h3>
+              <span class="px-3 py-1 rounded-full bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 text-xs font-bold">2025 – 2026</span>
+            </div>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              تدريس الدراسات الاجتماعية وتطوير مبادرات تعليمية مرئية وتفاعلية لدعم فهم الطلاب واستثمار أدوات الذكاء الاصطناعي في التعليم الصفي.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -right-[33px] sm:-right-[41px] top-1.5 w-4 h-4 rounded-full bg-emeraldEdu ring-4 ring-ivory dark:ring-night-bg"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">مدرب برامج إثرائية — مؤسسة موهبة</h3>
+              <span class="px-3 py-1 rounded-full bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 text-xs font-bold">2022 – 2023</span>
+            </div>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              تقديم برامج تدريبية وإثرائية للطلبة الموهوبين لتعزيز مهارات التفكير الإبداعي والناقد والبحث المنهجي.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -right-[33px] sm:-right-[41px] top-1.5 w-4 h-4 rounded-full bg-emeraldEdu ring-4 ring-ivory dark:ring-night-bg"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">معلم دراسات اجتماعية ومنسق الخدمة كعمل (IB MYP) — مدارس الظهران الأهلية</h3>
+              <span class="px-3 py-1 rounded-full bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300 text-xs font-bold">2018 – 2025</span>
+            </div>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              سبع سنوات من التدريس والعمل التربوي في بيئة البكالوريا الدولية (IB MYP)، شملت تنسيق برنامج الخدمة كعمل (Service as Action) وتصميم وحدات تعلم استقصائية.
+            </p>
+          </div>
+        </div>
+
+        <div class="relative">
+          <span class="absolute -right-[33px] sm:-right-[41px] top-1.5 w-4 h-4 rounded-full bg-sand dark:bg-stone-500 ring-4 ring-ivory dark:ring-night-bg"></span>
+          <div class="p-6 rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border shadow-sm">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <h3 class="font-display font-bold text-lg text-ink dark:text-white">بداية المسيرة التعليمية — مدارس رواد السلام وبكالوريوس الجغرافيا</h3>
+              <span class="px-3 py-1 rounded-full bg-parchment dark:bg-night-bg border border-sand dark:border-night-border text-muted dark:text-stone-300 text-xs font-bold">2017 – 2018</span>
+            </div>
+            <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">
+              التدريس في مدارس رواد السلام، استناداً إلى التأهيل الأكاديمي في بكالوريوس الجغرافيا من جامعة الإمام محمد بن سعود الإسلامية.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- التواصل -->
+  <section class="py-12 sm:py-16">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6">
+      <div class="rounded-3xl bg-emeraldEdu dark:bg-emeraldEdu-dark text-white p-8 sm:p-12 relative overflow-hidden shadow-editorial">
+        <div class="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-xl">
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl">هل تبحث عن شروحات منهجية أو تعاون تربوي؟</h2>
+            <p class="text-emerald-100 text-sm sm:text-base leading-relaxed">
+              يسعدني تواصلك عبر لينكدإن أو متابعة القناة التعليمية على يوتيوب، أو الاطلاع على المشاريع والأدوات المفتوحة عبر GitHub.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-3">
+            <a href="https://www.youtube.com/@SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-ochre hover:bg-ochre-light text-ink font-bold transition">
+              <i data-lucide="youtube" class="w-5 h-5"></i>
+              <span>اشترك في القناة</span>
+            </a>
+            <a href="https://www.linkedin.com/in/saleh-alali/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition">
+              <i data-lucide="linkedin" class="w-4 h-4"></i>
+              <span>تواصل عبر لينكدإن</span>
+            </a>
+            <a href="mailto:saleh-alali@pm.me" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold transition">
+              <i data-lucide="mail" class="w-4 h-4"></i>
+              <span>راسلني بالبريد</span>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer class="border-t border-sand dark:border-night-border py-8 bg-white/60 dark:bg-night-card/60">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted dark:text-stone-400">
+      <div>© 2026 المعلم صالح بن حسن العلي — جميع الحقوق محفوظة</div>
+      <div class="flex items-center gap-5">
+        <a href="https://www.youtube.com/@SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">YouTube</a>
+        <a href="https://github.com/SalehHassanAlali" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">GitHub</a>
+        <a href="https://www.linkedin.com/in/saleh-alali/" target="_blank" rel="noopener noreferrer" class="hover:text-emeraldEdu dark:hover:text-ochre-light transition">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const WORKS = [
+      { id: 'math-g1', title: 'شرح رياضيات الصف الأول الابتدائي (ج1 وج2)', stage: 'primary', stageLabel: 'الابتدائية', metric: '97 درساً', desc: 'سلسلة شروحات مرئية كاملة ومبسطة لمقرر الرياضيات للصف الأول الابتدائي بجزأيه الأول والثاني.', url: 'https://youtube.com/playlist?list=PLfEMfPpF3yJA', cta: 'مشاهدة القائمة', icon: 'calculator', accent: 'emerald' },
+      { id: 'lughati-g1', title: 'مقرر لغتي — الصف الأول الابتدائي', stage: 'primary', stageLabel: 'الابتدائية', metric: '32 درساً', desc: 'دروس الحروف والمهارات اللغوية التأسيسية مع أناشيد وقصائد الصف الأول الابتدائي.', url: 'https://www.youtube.com/@SalehHassanAlali/playlists', cta: 'استعراض السلسلة', icon: 'book-a', accent: 'ochre' },
+      { id: 'ss-g4', title: 'شروح وملخصات الدراسات الاجتماعية — الرابع الابتدائي', stage: 'primary', stageLabel: 'الابتدائية', metric: '33+ شرحاً و34 ملخصاً', desc: 'شرح مبسط وملخصات شاملة لدروس الدراسات الاجتماعية للصف الرابع الابتدائي للمراجعة والفهم.', url: 'https://www.youtube.com/playlist?list=PLulrwYqncighMj_ZjIUeX6yJiRh8px50X', cta: 'مشاهدة القائمة', icon: 'globe', accent: 'emerald' },
+      { id: 'ss-g5', title: 'شروح وملخصات الدراسات الاجتماعية — الخامس الابتدائي', stage: 'primary', stageLabel: 'الابتدائية', metric: '31+ ملخصاً', desc: 'تغطية شاملة لدروس الخلفاء الراشدين والتاريخ والجغرافيا للصف الخامس الابتدائي.', url: 'https://www.youtube.com/playlist?list=PLulrwYqncigiEU1aDg6hWPknQGPn14Zmi', cta: 'مشاهدة القائمة', icon: 'map', accent: 'ochre' },
+      { id: 'ss-g6', title: 'الدراسات الاجتماعية — السادس الابتدائي', stage: 'primary', stageLabel: 'الابتدائية', metric: 'منهج كامل', desc: 'شروح وملخصات منهج الصف السادس الابتدائي، متضمنة مشروع «خريطة وطني.. مستقبلي وانتمائي».', url: 'https://www.youtube.com/playlist?list=PLulrwYqncigjNiGiVTM2S3QJE182cn9JI', cta: 'مشاهدة القائمة', icon: 'flag', accent: 'emerald' },
+      { id: 'ss-g7', title: 'الدراسات الاجتماعية — الأول المتوسط', stage: 'intermediate', stageLabel: 'المتوسطة', metric: 'المنهج السعودي', desc: 'شروح جغرافية وتاريخية مبسطة تشمل المجموعة الشمسية وشكل الأرض والوحدات المقررة.', url: 'https://www.youtube.com/playlist?list=PLulrwYqncighfOyNqGgl6wDXUurarct0h', cta: 'مشاهدة القائمة', icon: 'compass', accent: 'emerald' },
+      { id: 'ss-g8', title: 'الدراسات الاجتماعية — الثاني المتوسط', stage: 'intermediate', stageLabel: 'المتوسطة', metric: 'شروح + بودكاست', desc: 'شروح وملخصات الدولة الأموية والوحدات المقررة، مدعومة بحلقات بودكاست تعليمية.', url: 'https://www.youtube.com/playlist?list=PLulrwYqncigi5JvG4_US8s2unQ1H7POWx', cta: 'مشاهدة القائمة', icon: 'landmark', accent: 'ochre' },
+      { id: 'ss-g9', title: 'الدراسات الاجتماعية — الثالث المتوسط', stage: 'intermediate', stageLabel: 'المتوسطة', metric: '52 درساً', desc: 'سلسلة شاملة تغطي كامل مقرر الدراسات الاجتماعية للصف الثالث المتوسط.', url: 'https://www.youtube.com/playlist?list=PLJ-bXcgp79C8', cta: 'مشاهدة القائمة', icon: 'scroll-text', accent: 'emerald' },
+      { id: 'sg3-g9', title: 'اللغة الإنجليزية SUPER GOAL 3 — الثالث المتوسط', stage: 'intermediate', stageLabel: 'المتوسطة', metric: '24 درساً', desc: 'شروحات منظمة لوحدات مقرر اللغة الإنجليزية للصف الثالث المتوسط.', url: 'https://www.youtube.com/playlist?list=PLaeixeZzloSo', cta: 'مشاهدة القائمة', icon: 'languages', accent: 'ochre' },
+      { id: 'chinese-g9', title: 'مقرر اللغة الصينية — الثالث المتوسط', stage: 'intermediate', stageLabel: 'المتوسطة', metric: 'شرح ومراجعة', desc: 'سلسلة تعليمية لتبسيط دروس ومراجعات مقرر اللغة الصينية للصف الثالث المتوسط.', url: 'https://www.youtube.com/playlist?list=PLMxVVZfGnhFs', cta: 'مشاهدة القائمة', icon: 'message-square', accent: 'terracotta' },
+      { id: 'ss-hs1', title: 'الدراسات الاجتماعية — الثانوي (السنة الأولى المشتركة)', stage: 'secondary', stageLabel: 'الثانوية', metric: 'نظام المسارات', desc: 'شروح وملخصات المنظمات الدولية (G20، الأمم المتحدة، أوبك) وموضوعات نظام المسارات.', url: 'https://www.youtube.com/playlist?list=PLRJlv3UKxQpo', cta: 'مشاهدة القائمة', icon: 'globe-2', accent: 'emerald' },
+      { id: 'hist-hs2', title: 'مقرر التاريخ — الثانوي (السنة الثانية - المسارات)', stage: 'secondary', stageLabel: 'الثانوية', metric: 'شروح متكاملة', desc: 'شروحات أكاديمية منهجية لدروس مقرر التاريخ في التعليم الثانوي نظام المسارات.', url: 'https://www.youtube.com/playlist?list=PLbVZz6tDIz3Y', cta: 'مشاهدة القائمة', icon: 'library', accent: 'ochre' },
+      { id: 'podcast-ai', title: 'بودكاست «اكتشف معنا»: الدراسات الاجتماعية بالذكاء الاصطناعي', stage: 'innovation', stageLabel: 'الذكاء الاصطناعي', metric: 'بودكاست تعليمي', desc: 'تجربة سمعية مبتكرة تقدم محتوى منهج الدراسات الاجتماعية بأسلوب حواري مشوق بإشراف المعلم.', url: 'https://www.youtube.com/playlist?list=PLulrwYqnciggU0KtM1G--fTKCXVvuWvF4', cta: 'استمع للسلسلة', icon: 'headphones', accent: 'terracotta' },
+      { id: 'student-bag', title: 'منظومة «حقيبة الطالب التعليمية» وأدوات الأتمتة (1–12)', stage: 'innovation', stageLabel: 'التقنية التربوية', metric: '7 مهارات + ريلز', desc: 'منظومة رقمية متكاملة لإعداد المناهج وأوراق العمل والخطط الأسبوعية ومقاطع الريلز التعليمية بالنظام المزدوج.', url: 'https://github.com/SalehHassanAlali', cta: 'عرض على GitHub', icon: 'cpu', accent: 'emerald' }
+    ];
+
+    const PILLARS = [
+      { step: 'المسار 01', title: 'التحليل والتقطيع الدقيق للكتاب', format: 'PDF مجزأ لكل درس', icon: 'scissors', desc: 'تحليل هيكل الكتاب المدرسي واستخراج الفهرس الفعلي وتقطيع كل درس وتقويم وحدة في ملف مستقل منظم يسهل الرجوع إليه.', bullets: ['تسمية قياسية موحدة تتضمن رقم الدرس وعنوانه وأرقام صفحات الكتاب.', 'فحص سلامة الملفات برمجياً وبصرياً لضمان خلوها من أي قص خاطئ.', 'تنظيم سحابي متدرج حسب المرحلة والصف والفصل الدراسي.'] },
+      { step: 'المسار 02', title: 'الدليل الشامل للملخصات والمراجعة', format: 'مستند دراسي منظم', icon: 'file-text', desc: 'إعداد دليل مراجعة مركز لكل مقرر يجمع المفاهيم المحورية والنقاط الأساسية الموثقة بأرقام الصفحات مع أسئلة مراجعة نموذجية.', bullets: ['التزام تام بمحتوى الكتاب المدرسي دون حشو أو معلومات غير موثقة.', 'تصميم مقروء بالخط الأميري العربي لراحة عين الطالب وولي الأمر.', 'أسئلة مراجعة تقيس الفهم والاستيعاب قبل الاختبارات.'] },
+      { step: 'المسار 03', title: 'الحلول الرقمية للأنشطة والتقاويم', format: 'PDF محلول رقمياً', icon: 'check-circle-2', desc: 'استخراج وحل جميع الأنشطة الصفية وأسئلة الدرس وتقاويم الوحدات وتعبئتها رقمياً داخل صفحات الكتاب بوضوح وأناقة.', bullets: ['تمييز الإجابات النموذجية باللون الأزرق الملكي لسهولة المقارنة.', 'تضمين إرشادات الصفوف الأولية ومراعاة الدقة العلمية واللغوية.', 'مراجعة بصرية للتأكد من عدم تداخل النصوص مع عناصر الصفحة.'] },
+      { step: 'المسار 04', title: 'أوراق العمل التفاعلية', format: 'Word قابل للتعديل', icon: 'clipboard-list', desc: 'تصميم ورقة عمل مخصصة لكل درس تجمع بين التدرج المعرفي وفق هرم بلوم وتنوع الأنشطة وفق الذكاءات المتعددة.', bullets: ['صفحة للطالب وصفحة مستقلة لنموذج المعلم والإرشادات التربوية.', 'ملفات Word (.docx) قابلة للتعديل والتخصيص المباشر داخل الفصل.', 'مراعاة الخصائص النمائية لكل مرحلة عمرية من الصف 1 حتى 12.'] },
+      { step: 'المسار 05', title: 'الاختبارات القصيرة ونماذج الإجابة', format: 'اختبار من 20 درجة', icon: 'file-check', desc: 'بناء اختبارات قصيرة مقننة لكل وحدة أو فصل دراسي وفق معايير القياس والتقويم في صفحة A4 واحدة منظمة للطباعة.', bullets: ['تنوع الفقرات بين الموضوعية والمقالية القصيرة وربطها بالأهداف.', 'نموذج إجابة معتمد وتوزيع واضح للدرجات يسهل التصحيح.', 'جاهزية فورية للطباعة الصفية أو التعديل من قِبل المعلم.'] },
+      { step: 'المسار 06', title: 'تخطيط الدروس الأسبوعية (45 دقيقة)', format: 'خطة تدريسية مستقلة', icon: 'calendar-clock', desc: 'خطة تدريسية عملية لكل درس موزعة بدقة على زمن الحصة (45 دقيقة): تهيئة، شرح صريح، ممارسة موجهة، وغلق وتقويم.', bullets: ['دمج ورقة العمل التفاعلية داخل زمن الممارسة الموجهة (15 دقيقة).', 'تخصيص ختام الحصة لحل أنشطة الدرس أو مسابقة تفاعلية عبر Kahoot.', 'تضمين استراتيجيات التمايز لمراعاة الفروق الفردية بين الطلاب.'] },
+      { step: 'المسار 07', title: 'مقاطع الريلز التعليمية (النظام المزدوج)', format: 'فيديو عمودي 9:16', icon: 'clapperboard', desc: 'تحويل الدروس إلى مقاطع قصيرة جذابة بصوت عربي واضح، عبر نمطين بصريين: سينمائي ثلاثي الأبعاد (بيكسار 3D) وموشن جرافيك تحريري نظيف.', bullets: ['التزام صارم بمحتوى الدرس المدرسي وختام بسؤال تفاعلي سريع.', 'تعليق صوتي عربي نقي بدون موسيقى مع مؤثرات صوتية تعليمية لطيفة.', 'مواءمة بصرية وعمرية لكل مرحلة مع أتمتة النشر على قناة اليوتيوب.'] }
+    ];
+
+    let currentStage = 'all';
+    let searchQuery = '';
+    let activePillarIndex = 0;
+    let chartInstance = null;
+
+    function getAccentClasses(accent) {
+      if (accent === 'ochre') return { badge: 'bg-ochre-soft dark:bg-ochre/20 text-ochre dark:text-ochre-light', iconBg: 'bg-ochre-soft dark:bg-ochre/20 text-ochre dark:text-ochre-light', topBar: 'bg-ochre' };
+      if (accent === 'terracotta') return { badge: 'bg-orange-50 dark:bg-orange-950/50 text-terracotta dark:text-orange-300', iconBg: 'bg-orange-50 dark:bg-orange-950/50 text-terracotta dark:text-orange-300', topBar: 'bg-terracotta' };
+      return { badge: 'bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300', iconBg: 'bg-emeraldEdu-soft dark:bg-emeraldEdu/20 text-emeraldEdu dark:text-emerald-300', topBar: 'bg-emeraldEdu' };
+    }
+
+    function renderWorks() {
+      const grid = document.getElementById('worksGrid');
+      const empty = document.getElementById('emptyWorks');
+      const q = searchQuery.trim().toLowerCase();
+      const filtered = WORKS.filter(item => (currentStage === 'all' || item.stage === currentStage) && (!q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.stageLabel.toLowerCase().includes(q)));
+
+      if (!filtered.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+      grid.innerHTML = filtered.map(item => {
+        const s = getAccentClasses(item.accent);
+        return `
+          <article class="group flex flex-col justify-between rounded-2xl bg-white dark:bg-night-card border border-sand dark:border-night-border overflow-hidden shadow-sm hover:shadow-cardHover hover:-translate-y-1 transition duration-200">
+            <div>
+              <div class="h-1.5 w-full ${s.topBar}"></div>
+              <div class="p-5 sm:p-6">
+                <div class="flex items-center justify-between gap-2 mb-4">
+                  <div class="w-10 h-10 rounded-xl ${s.iconBg} flex items-center justify-center"><i data-lucide="${item.icon}" class="w-5 h-5"></i></div>
+                  <div class="flex items-center gap-1.5">
+                    <span class="px-2.5 py-1 rounded-lg ${s.badge} text-xs font-bold">${item.stageLabel}</span>
+                    <span class="px-2.5 py-1 rounded-lg bg-parchment dark:bg-night-bg text-muted dark:text-stone-300 text-xs font-semibold">${item.metric}</span>
+                  </div>
+                </div>
+                <h3 class="font-display font-bold text-lg text-ink dark:text-white leading-snug mb-2 group-hover:text-emeraldEdu dark:group-hover:text-ochre-light transition">${item.title}</h3>
+                <p class="text-sm text-muted dark:text-stone-300 leading-relaxed">${item.desc}</p>
+              </div>
+            </div>
+            <div class="px-5 sm:px-6 pb-5 pt-2 border-t border-sand/50 dark:border-night-border/60">
+              <a href="${item.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 text-sm font-bold text-emeraldEdu dark:text-ochre-light hover:gap-3 transition-all">
+                <span>${item.cta}</span><i data-lucide="arrow-left" class="w-4 h-4"></i>
+              </a>
+            </div>
+          </article>`;
+      }).join('');
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderPillars() {
+      const list = document.getElementById('pillarList');
+      list.innerHTML = PILLARS.map((p, idx) => `
+        <button type="button" data-index="${idx}" class="pillar-btn ${idx === activePillarIndex ? 'active' : 'bg-white dark:bg-night-card text-ink dark:text-stone-200 hover:border-emeraldEdu'} w-full text-right px-4 py-3.5 rounded-2xl border border-sand dark:border-night-border flex items-center justify-between gap-3 transition">
+          <div class="flex items-center gap-3">
+            <span class="text-xs font-bold opacity-75">${String(idx + 1).padStart(2, '0')}</span>
+            <span class="font-display font-bold text-sm sm:text-base">${p.title}</span>
+          </div>
+          <i data-lucide="chevron-left" class="w-4 h-4 shrink-0 opacity-75"></i>
+        </button>`).join('');
+
+      const active = PILLARS[activePillarIndex];
+      document.getElementById('pillarStepLabel').textContent = active.step;
+      document.getElementById('pillarTitle').textContent = active.title;
+      document.getElementById('pillarFormat').textContent = active.format;
+      document.getElementById('pillarDesc').textContent = active.desc;
+      document.getElementById('pillarIconWrap').innerHTML = `<i data-lucide="${active.icon}" class="w-6 h-6"></i>`;
+      document.getElementById('pillarBullets').innerHTML = active.bullets.map(b => `<li class="flex items-start gap-2.5"><i data-lucide="check-circle" class="w-4 h-4 text-emeraldEdu dark:text-ochre-light shrink-0 mt-1"></i><span>${b}</span></li>`).join('');
+
+      list.querySelectorAll('.pillar-btn').forEach(btn => {
+        btn.addEventListener('click', () => { activePillarIndex = Number(btn.dataset.index); renderPillars(); });
+      });
+      if (window.lucide) window.lucide.createIcons();
+    }
+
+    function renderChart() {
+      const ctx = document.getElementById('playlistsChart');
+      if (!ctx || typeof Chart === 'undefined') return;
+      const isDark = document.documentElement.classList.contains('dark');
+      const textColor = isDark ? '#D6D3D1' : '#52605A';
+      const gridColor = isDark ? 'rgba(255,255,255,0.08)' : 'rgba(15,81,50,0.08)';
+      if (chartInstance) chartInstance.destroy();
+
+      chartInstance = new Chart(ctx, {
+        type: 'bar',
+        data: {
+          labels: ['رياضيات 1 ابتدائي', 'دراسات 3 متوسط', 'ملخصات 4 ابتدائي', 'شروح 4 ابتدائي', 'لغتي 1 ابتدائي', 'ملخصات 5 ابتدائي', 'علوم 3 متوسط', 'إنجليزي 3 متوسط'],
+          datasets: [{
+            label: 'عدد الفيديوهات',
+            data: [97, 52, 34, 33, 32, 31, 30, 24],
+            backgroundColor: ['#0F5132', '#196F47', '#C58B2A', '#0F5132', '#C58B2A', '#196F47', '#B85334', '#0F5132'],
+            borderRadius: 8,
+            borderSkipped: false,
+            barPercentage: 0.68
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          indexAxis: 'y',
+          plugins: {
+            legend: { display: false },
+            tooltip: { rtl: true, titleFont: { family: 'Cairo', size: 13 }, bodyFont: { family: 'IBM Plex Sans Arabic', size: 12 }, callbacks: { label: (c) => ` ${c.raw} فيديو تعليمي` } }
+          },
+          scales: {
+            x: { beginAtZero: true, grid: { color: gridColor }, ticks: { color: textColor, font: { family: 'IBM Plex Sans Arabic', size: 11 } } },
+            y: { grid: { display: false }, ticks: { color: textColor, font: { family: 'IBM Plex Sans Arabic', size: 12, weight: '600' } } }
+          }
+        }
+      });
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      try { if (localStorage.getItem('saleh_theme') === 'dark') document.documentElement.classList.add('dark'); } catch (e) {}
+      document.getElementById('themeToggle').addEventListener('click', () => {
+        const isDark = document.documentElement.classList.toggle('dark');
+        try { localStorage.setItem('saleh_theme', isDark ? 'dark' : 'light'); } catch (e) {}
+        renderChart();
+      });
+      document.getElementById('mobileMenuBtn').addEventListener('click', () => document.getElementById('mobileMenu').classList.toggle('hidden'));
+      document.querySelectorAll('.mobile-link').forEach(l => l.addEventListener('click', () => document.getElementById('mobileMenu').classList.add('hidden')));
+      document.querySelectorAll('.stage-pill').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.stage-pill').forEach(b => { b.classList.remove('active'); b.classList.add('text-muted', 'dark:text-stone-300'); });
+          btn.classList.add('active');
+          btn.classList.remove('text-muted', 'dark:text-stone-300');
+          currentStage = btn.dataset.stage;
+          renderWorks();
+        });
+      });
+      document.getElementById('workSearch').addEventListener('input', (e) => { searchQuery = e.target.value; renderWorks(); });
+      renderWorks();
+      renderPillars();
+      renderChart();
+      if (window.lucide) window.lucide.createIcons();
+    });
+  </script>
 </body>
 </html>
