@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://salehhassanalali.github.io/sitemap.xml
