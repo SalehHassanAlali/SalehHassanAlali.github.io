@@ -1345,88 +1345,6 @@ html.dark .filter-pill.active {
 }
 
 /* ==========================================================================
-   Educator Corner: 7 Pillars of Student Bag (#methodology)
-   ========================================================================== */
-.pillars-layout {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.5rem;
-  margin-top: 1.75rem;
-}
-
-@media (min-width: 900px) {
-  .pillars-layout {
-    grid-template-columns: 5fr 7fr;
-  }
-}
-
-.pillars-nav {
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-}
-
-.pillar-tab-btn {
-  width: 100%;
-  text-align: right;
-  padding: 0.8rem 1rem;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--border-sand);
-  background-color: var(--bg-surface);
-  color: var(--text-ink);
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 0.75rem;
-  cursor: pointer;
-  font-family: var(--font-display);
-  font-weight: 700;
-  font-size: 0.92rem;
-  transition: all 0.18s ease;
-}
-
-.pillar-tab-btn:hover {
-  border-color: var(--emerald-text);
-}
-
-.pillar-tab-btn.active {
-  background-color: var(--emerald);
-  color: #FFFFFF;
-  border-color: var(--emerald);
-}
-
-html.dark .pillar-tab-btn.active {
-  background-color: var(--ochre-badge-bg);
-  color: var(--ochre-badge-fg);
-  border-color: var(--ochre-badge-bg);
-}
-
-.pillar-detail-card {
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-sand);
-  border-radius: var(--radius-xl);
-  padding: 1.75rem;
-  box-shadow: var(--shadow-editorial);
-}
-
-.pillar-bullets {
-  list-style: none;
-  padding: 0;
-  margin: 1.15rem 0 0;
-  display: flex;
-  flex-direction: column;
-  gap: 0.65rem;
-}
-
-.pillar-bullets li {
-  display: flex;
-  align-items: flex-start;
-  gap: 0.6rem;
-  font-size: 0.9rem;
-  color: var(--text-muted);
-}
-
-/* ==========================================================================
    About, Features, Timeline & Contact (#about)
    ========================================================================== */
 .about-grid {
@@ -1513,7 +1431,7 @@ html.dark .pillar-tab-btn.active {
   height: 0.95rem;
   border-radius: 999px;
   background-color: var(--emerald);
-  border: 3px solid var(--bg-ivory);
+  border: 3px solid var(--bg-parchment);
 }
 
 .timeline-dot.dot-gold {
@@ -1649,8 +1567,6 @@ html.dark .cta-banner {
 .mini-stat-label { font-size: 0.76rem; color: var(--text-muted); }
 .mini-stat-title { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; margin: 0.2rem 0; }
 .chart-title { font-family: var(--font-display); font-weight: 700; font-size: 1.02rem; margin: 0; }
-.pillar-detail-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem; }
-.pillar-detail-title { font-family: var(--font-display); font-weight: 800; font-size: 1.3rem; margin: 0 0 0.5rem; }
 .cta-title { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.35rem, 2.5vw, 1.85rem); margin: 0 0 0.45rem; }
 .cta-desc { color: #D1FAE5; font-size: 0.95rem; margin: 0; max-width: 36rem; }
 .empty-title { font-family: var(--font-display); font-weight: 700; font-size: 1.15rem; margin: 0 0 0.35rem; }
