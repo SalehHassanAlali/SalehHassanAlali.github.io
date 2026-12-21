@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="بوابة المعلم صالح العلي">
+  <rect width="64" height="64" rx="16" fill="#0F5132"/>
+  <rect x="3" y="3" width="58" height="58" rx="13.5" fill="none" stroke="#E2B35A" stroke-width="2" stroke-opacity="0.65"/>
+  <text x="32" y="43" text-anchor="middle" font-family="Cairo, 'IBM Plex Sans Arabic', Tahoma, sans-serif" font-size="34" font-weight="800" fill="#FAF8F3">ص</text>
+</svg>
