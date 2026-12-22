@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self'; base-uri 'self'; form-action 'self'; object-src 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data: https://i.ytimg.com; frame-src https://www.youtube-nocookie.com https://www.youtube.com; connect-src 'self' https://saleh-portal-stats-tetqcprdja-nw.a.run.app https://saleh-portal-stats-458799183848.europe-west2.run.app; base-uri 'self'; form-action 'self'; object-src 'none';" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta name="theme-color" content="#0F5132" />
 
@@ -220,42 +220,42 @@
           </a>
         </div>
 
-        <!-- شريط الإحصاءات الموثقة المحدّث -->
+        <!-- شريط الإحصاءات الموثقة المحدّث تلقائياً كل ساعة -->
         <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>زيارات البوابة التعليمية</span>
+              <svg class="icon-sm text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z"></path><circle cx="12" cy="12" r="3"></circle></svg>
+            </div>
+            <div id="siteViewsStat" class="stat-value text-emerald" aria-live="polite">—</div>
+            <div id="siteViewsNote" class="stat-note">يتحدث تلقائياً كل ساعة</div>
+          </div>
+
+          <div class="stat-card">
+            <div class="stat-top">
+              <span>إجمالي مشاهدات الدروس</span>
+              <svg class="icon-sm text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"></polyline><polyline points="16 7 22 7 22 13"></polyline></svg>
+            </div>
+            <div id="youtubeViewsStat" class="stat-value text-ochre" aria-live="polite">+127,065</div>
+            <div id="youtubeViewsNote" class="stat-note">مشاهدة للقناة • يتحدث كل ساعة</div>
+          </div>
+
           <div class="stat-card">
             <div class="stat-top">
               <span>المكتبة المرئية الموثقة</span>
               <svg class="icon-sm text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2"></rect></svg>
             </div>
-            <div class="stat-value text-emerald">+1,048</div>
+            <div id="youtubeVideosStat" class="stat-value text-emerald">+1,050</div>
             <div class="stat-note">درس مشروح وملخص مرئي وحلقة</div>
           </div>
 
           <div class="stat-card">
             <div class="stat-top">
-              <span>قوائم التشغيل المدمجة</span>
-              <svg class="icon-sm text-ochre" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
+              <span>قوائم التشغيل والخبرة</span>
+              <svg class="icon-sm text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
             </div>
             <div class="stat-value">33 سلسلة</div>
-            <div class="stat-note">تعمل مباشرة داخل البوابة بلا مشتتات</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-top">
-              <span>الخبرة التربوية الميدانية</span>
-              <svg class="icon-sm text-emerald" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="2" y="7" width="20" height="14" rx="2"></rect><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"></path></svg>
-            </div>
-            <div class="stat-value">9 سنوات</div>
-            <div class="stat-note">التعليم الوطني، IB MYP، وتدريب موهبة</div>
-          </div>
-
-          <div class="stat-card">
-            <div class="stat-top">
-              <span>تنوع أنماط العرض</span>
-              <svg class="icon-sm text-terracotta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"></rect><path d="M12 18h.01"></path></svg>
-            </div>
-            <div class="stat-value">أفقي + عمودي</div>
-            <div class="stat-note">شروح 16:9، مقاطع جوال 9:16، وبودكاست</div>
+            <div class="stat-note">9 سنوات خبرة • IB MYP وموهبة</div>
           </div>
         </div>
       </div>
