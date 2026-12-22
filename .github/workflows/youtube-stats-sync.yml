@@ -1,0 +1,86 @@
+name: Sync YouTube Channel Statistics (Official API)
+
+on:
+  schedule:
+    - cron: '10 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-youtube-stats:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Check if official YouTube Data API v3 key is configured
+        id: check_key
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "${YOUTUBE_API_KEY}" ]; then
+            echo "configured=false" >> "${GITHUB_OUTPUT}"
+            echo "YOUTUBE_API_KEY secret is not configured yet; skipping hourly sync cleanly."
+          else
+            echo "configured=true" >> "${GITHUB_OUTPUT}"
+          fi
+
+      - name: Checkout repository
+        if: steps.check_key.outputs.configured == 'true'
+        uses: actions/checkout@v4
+
+      - name: Fetch channel statistics via official YouTube Data API v3
+        if: steps.check_key.outputs.configured == 'true'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+          CHANNEL_ID: UCHu1ZGJo9ClysbD6SrRejtg
+        run: |
+          set -euo pipefail
+          RESPONSE=$(curl -fsSL --max-time 15 \
+            "https://www.googleapis.com/youtube/v3/channels?part=statistics&id=${CHANNEL_ID}&key=${YOUTUBE_API_KEY}")
+
+          python3 - "${RESPONSE}" <<'PY'
+          import json, sys, datetime, pathlib
+
+          payload = json.loads(sys.argv[1])
+          items = payload.get("items") or []
+          if not items or "statistics" not in items[0]:
+              raise SystemExit("No channel statistics returned by YouTube Data API v3")
+
+          stats = items[0]["statistics"]
+          views = int(stats.get("viewCount", 0))
+          videos = int(stats.get("videoCount", 0))
+          if views <= 0 or videos <= 0:
+              raise SystemExit("Invalid non-positive statistics returned")
+
+          target = pathlib.Path("assets/youtube-stats.json")
+          old = json.loads(target.read_text(encoding="utf-8")) if target.exists() else {}
+
+          if old.get("youtubeViews") == views and old.get("youtubeVideos") == videos:
+              print("Statistics unchanged; skipping update to avoid redundant commits.")
+              raise SystemExit(0)
+
+          updated = {
+              "channelId": "UCHu1ZGJo9ClysbD6SrRejtg",
+              "youtubeViews": views,
+              "youtubeVideos": videos,
+              "updatedAt": datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+              "source": "YouTube Data API v3"
+          }
+          target.write_text(json.dumps(updated, indent=2) + "\n", encoding="utf-8")
+          print(f"Updated youtube-stats.json: views={views}, videos={videos}")
+          PY
+
+      - name: Commit and push only when statistics actually change
+        if: steps.check_key.outputs.configured == 'true'
+        run: |
+          if git diff --quiet assets/youtube-stats.json; then
+            echo "No changes to commit."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/youtube-stats.json
+          git commit -m "chore(stats): sync hourly YouTube channel statistics via official Data API v3"
+          git push

@@ -1500,25 +1500,41 @@
       return num.toLocaleString('en-US');
     }
 
+    function applyYoutubeStatsToDom(ytData) {
+      if (!ytData || typeof ytData !== 'object') return;
+      var ytViewsEl = document.getElementById('youtubeViewsStat');
+      var ytVideosEl = document.getElementById('youtubeVideosStat');
+
+      var ytViewsFormatted = formatNumber(ytData.youtubeViews);
+      if (ytViewsEl && ytViewsFormatted && Number(ytData.youtubeViews) > 0) {
+        ytViewsEl.textContent = '+' + ytViewsFormatted;
+      }
+
+      var ytVideosFormatted = formatNumber(ytData.youtubeVideos);
+      if (ytVideosEl && ytVideosFormatted && Number(ytData.youtubeVideos) > 0) {
+        ytVideosEl.textContent = '+' + ytVideosFormatted;
+      }
+    }
+
+    function fetchOfficialYoutubeStats() {
+      fetch('./assets/youtube-stats.json', { cache: 'no-cache' })
+        .then(function (res) {
+          if (!res.ok) throw new Error('yt_json_' + res.status);
+          return res.json();
+        })
+        .then(function (ytData) {
+          applyYoutubeStatsToDom(ytData);
+        })
+        .catch(function () {});
+    }
+
     function applyStatsToDom(data) {
       if (!data || typeof data !== 'object') return;
       var siteEl = document.getElementById('siteViewsStat');
-      var ytViewsEl = document.getElementById('youtubeViewsStat');
-      var ytVideosEl = document.getElementById('youtubeVideosStat');
 
       var siteFormatted = formatNumber(data.siteViews);
       if (siteEl && siteFormatted) {
         siteEl.textContent = siteFormatted;
-      }
-
-      var ytViewsFormatted = formatNumber(data.youtubeViews);
-      if (ytViewsEl && ytViewsFormatted && Number(data.youtubeViews) > 0) {
-        ytViewsEl.textContent = '+' + ytViewsFormatted;
-      }
-
-      var ytVideosFormatted = formatNumber(data.youtubeVideos);
-      if (ytVideosEl && ytVideosFormatted && Number(data.youtubeVideos) > 0) {
-        ytVideosEl.textContent = '+' + ytVideosFormatted;
       }
 
       if (data.nextUpdateAt) {
@@ -1528,6 +1544,7 @@
           if (refreshTimer) clearTimeout(refreshTimer);
           refreshTimer = setTimeout(function () {
             fetchHourlyStats(false);
+            fetchOfficialYoutubeStats();
           }, delayMs);
         }
       }
@@ -1565,6 +1582,7 @@
           sessionStorage.setItem('saleh_visit_hour', currentHourKey);
         }
       } catch (e) {}
+      fetchOfficialYoutubeStats();
       fetchHourlyStats(shouldRecordVisit);
     }
 
