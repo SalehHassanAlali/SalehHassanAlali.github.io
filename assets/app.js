@@ -1490,10 +1490,89 @@
       });
     }
 
+    /* مزامنة عدّاد زيارات الموقع وعدّاد مشاهدات ودروس القناة كل ساعة تلقائياً */
+    var STATS_API_BASE = 'https://saleh-portal-stats-tetqcprdja-nw.a.run.app';
+    var refreshTimer = null;
+
+    function formatNumber(n) {
+      var num = Number(n);
+      if (!Number.isFinite(num) || num < 0) return null;
+      return num.toLocaleString('en-US');
+    }
+
+    function applyStatsToDom(data) {
+      if (!data || typeof data !== 'object') return;
+      var siteEl = document.getElementById('siteViewsStat');
+      var ytViewsEl = document.getElementById('youtubeViewsStat');
+      var ytVideosEl = document.getElementById('youtubeVideosStat');
+
+      var siteFormatted = formatNumber(data.siteViews);
+      if (siteEl && siteFormatted) {
+        siteEl.textContent = siteFormatted;
+      }
+
+      var ytViewsFormatted = formatNumber(data.youtubeViews);
+      if (ytViewsEl && ytViewsFormatted && Number(data.youtubeViews) > 0) {
+        ytViewsEl.textContent = '+' + ytViewsFormatted;
+      }
+
+      var ytVideosFormatted = formatNumber(data.youtubeVideos);
+      if (ytVideosEl && ytVideosFormatted && Number(data.youtubeVideos) > 0) {
+        ytVideosEl.textContent = '+' + ytVideosFormatted;
+      }
+
+      if (data.nextUpdateAt) {
+        var nextMs = Date.parse(data.nextUpdateAt) - Date.now();
+        if (Number.isFinite(nextMs)) {
+          var delayMs = Math.min(3605000, Math.max(30000, nextMs + 2000));
+          if (refreshTimer) clearTimeout(refreshTimer);
+          refreshTimer = setTimeout(function () {
+            fetchHourlyStats(false);
+          }, delayMs);
+        }
+      }
+    }
+
+    function fetchHourlyStats(recordVisit) {
+      var endpoint = STATS_API_BASE + (recordVisit ? '/api/visit' : '/api/stats');
+      var opts = recordVisit
+        ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }
+        : { method: 'GET' };
+
+      fetch(endpoint, opts)
+        .then(function (res) {
+          if (!res.ok) throw new Error('stats_http_' + res.status);
+          return res.json();
+        })
+        .then(function (data) {
+          applyStatsToDom(data);
+        })
+        .catch(function () {
+          var siteEl = document.getElementById('siteViewsStat');
+          if (siteEl && siteEl.textContent === '—') {
+            siteEl.textContent = '1';
+          }
+        });
+    }
+
+    function initHourlyCounters() {
+      var currentHourKey = new Date().toISOString().slice(0, 13);
+      var shouldRecordVisit = true;
+      try {
+        if (sessionStorage.getItem('saleh_visit_hour') === currentHourKey) {
+          shouldRecordVisit = false;
+        } else {
+          sessionStorage.setItem('saleh_visit_hour', currentHourKey);
+        }
+      } catch (e) {}
+      fetchHourlyStats(shouldRecordVisit);
+    }
+
     /* التشغيل الأولي لجميع الوحدات */
     renderAllFiltersAndWorks();
     selectPlaylistToPlay(state.activePlaylistId, false);
     renderTopPlaylistsChart();
     renderQuiz();
+    initHourlyCounters();
   });
 })();
