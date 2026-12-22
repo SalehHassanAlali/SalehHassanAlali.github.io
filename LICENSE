@@ -9,13 +9,22 @@ All Rights Reserved — جميع الحقوق محفوظة بالكامل
 
 1. نطاق الحماية:
    تشمل حقوق الملكية الفكرية في هذا المستودع (SalehHassanAlali.github.io)
-   الشيفرة البرمجية، وتصميم الواجهات، والمحتوى التعليمي والملخصات والأعمال
-   الإبداعية والملفات والصور والوسائط المنشورة على الموقع الإلكتروني.
+   الشيفرة البرمجية الأصلية، وتصميم الواجهات، والمحتوى التعليمي والملخصات
+   والأعمال الإبداعية والصور والوسائط الخاصة المنشورة على الموقع الإلكتروني.
 
 2. القيود:
-   لا يُسمح بنسخ أي جزء من هذا المستودع أو الموقع أو تعديله أو إعادة توزيعه
-   أو نشره أو استخدامه لأغراض تجارية أو غير تجارية دون إذن خطي صريح ومسبق
-   من المالك.
+   لا يُسمح بنسخ أي جزء من المحتوى الأصلي لهذا المستودع أو الموقع أو تعديله
+   أو إعادة توزيعه أو نشره أو استخدامه لأغراض تجارية أو غير تجارية خارج نطاق
+   المنصة دون إذن خطي صريح ومسبق من المالك.
+
+3. التوافق مع شروط منصة GitHub وتراخيص الطرف الثالث:
+   - أثناء إتاحة هذا المستودع كصفحة عامة على منصة GitHub، يخضع عرض المستودع
+     للحقوق التقنية المحدودة المنصوص عليها في شروط خدمة GitHub (القسم D.5)،
+     دون أن يُفسَّر ذلك على أنه تنازل عن حقوق الملكية الفكرية أو منح ترخيص
+     لإعادة النشر أو الاستخدام خارج المنصة.
+   - تُستثنى ملفات الخطوط المفتوحة المصدر المستضافة داخل مجلد (assets/fonts/)
+     حيث تخضع لرخصتها الأصلية المستقلة (SIL Open Font License 1.1) المرفقة في
+     الملف (assets/fonts/OFL-LICENSE.txt).
 
 ====================================================================
 COPYRIGHT NOTICE (ENGLISH)
@@ -23,8 +32,18 @@ COPYRIGHT NOTICE (ENGLISH)
 
 Copyright (c) 2026 Saleh Hassan Alali. All Rights Reserved.
 
-No part of this repository or website (including its source code, design,
-educational content, summaries, media, and visual assets) may be reproduced,
-copied, modified, distributed, republished, or used for any commercial or
-non-commercial purpose without the prior express written permission of the
-copyright holder.
+1. Scope & Restrictions:
+   Except as expressly noted below, no part of the original source code, UI
+   design, educational content, summaries, or proprietary visual assets in this
+   repository or website may be reproduced, modified, distributed, republished,
+   or used for any commercial or non-commercial purpose without the prior
+   express written permission of the copyright holder.
+
+2. GitHub Terms of Service & Third-Party Font Carve-Out:
+   - While this repository is hosted publicly on GitHub, other GitHub users are
+     granted solely the limited platform permissions required under the GitHub
+     Terms of Service (Section D.5: viewing and forking within GitHub). No
+     license is granted for external redistribution, hosting, or derivative use.
+   - Self-hosted font files located under `assets/fonts/` are governed by their
+     respective open-source license, the SIL Open Font License 1.1, reproduced
+     in `assets/fonts/OFL-LICENSE.txt`.
