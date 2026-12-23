@@ -1669,6 +1669,764 @@ html.dark .cta-banner {
 .icon-md { width: 1.2rem; height: 1.2rem; flex-shrink: 0; }
 .icon-lg { width: 1.45rem; height: 1.45rem; flex-shrink: 0; }
 
+/* ==========================================================================
+   قسم «حقيبة الطالب» البارز في الصفحة الرئيسية (#student-bag)
+   ========================================================================== */
+.student-bag-section {
+  padding-block: 2.75rem;
+}
+
+@media (min-width: 640px) {
+  .student-bag-section {
+    padding-block: 3.5rem;
+  }
+}
+
+.student-bag-showcase {
+  position: relative;
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 1.75rem 1.35rem;
+  box-shadow: var(--shadow-editorial);
+  overflow: hidden;
+}
+
+@media (min-width: 768px) {
+  .student-bag-showcase {
+    padding: 2.25rem 2.5rem;
+  }
+}
+
+.student-bag-showcase::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  left: 0;
+  height: 6px;
+  background: linear-gradient(90deg, var(--emerald), var(--ochre), var(--emerald));
+}
+
+.student-bag-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
+  align-items: center;
+}
+
+@media (min-width: 920px) {
+  .student-bag-grid {
+    grid-template-columns: 7fr 5fr;
+    gap: 2.25rem;
+  }
+}
+
+.student-bag-badges {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.student-bag-title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.38rem, 2.5vw, 1.95rem);
+  line-height: 1.35;
+  margin: 0 0 0.6rem;
+}
+
+.student-bag-desc {
+  color: var(--text-muted);
+  font-size: 0.96rem;
+  margin: 0 0 1.25rem;
+  max-width: 42rem;
+}
+
+.student-bag-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.student-bag-cta-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3rem;
+  padding: 0.8rem 1.5rem;
+  border-radius: var(--radius-md);
+  background-color: var(--emerald);
+  color: #FFFFFF;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 0.98rem;
+  box-shadow: var(--shadow-sm);
+  border: 1px solid rgba(226, 179, 90, 0.5);
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.student-bag-cta-btn:hover {
+  background-color: var(--emerald-hover);
+  transform: translateY(-2px);
+}
+
+.student-bag-platforms-note {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.student-bag-metrics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.bag-metric-box {
+  background-color: var(--bg-surface-subtle);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  padding: 0.95rem 1rem;
+  text-align: center;
+}
+
+.bag-metric-num {
+  display: block;
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.25rem, 2.1vw, 1.55rem);
+  line-height: 1.2;
+}
+
+.bag-metric-label {
+  display: block;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  margin-top: 0.2rem;
+}
+
+/* ==========================================================================
+   صفحة فهرس المسابقات المستقلة (quizzes.html)
+   ========================================================================== */
+.quizzes-hero-section {
+  padding-top: 1.85rem;
+  padding-bottom: 2.85rem;
+}
+
+@media (min-width: 640px) {
+  .quizzes-hero-section {
+    padding-top: 2.5rem;
+    padding-bottom: 3.5rem;
+  }
+}
+
+.quizzes-breadcrumb {
+  margin-bottom: 1.1rem;
+}
+
+.breadcrumb-back-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-sand);
+  color: var(--emerald-text);
+  font-size: 0.85rem;
+  font-weight: 700;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
+}
+
+.breadcrumb-back-link:hover {
+  border-color: var(--emerald-text);
+  background-color: var(--emerald-soft);
+}
+
+.quizzes-hero-head {
+  text-align: center;
+  max-width: 56rem;
+  margin: 0 auto 2rem;
+}
+
+.quizzes-main-title {
+  font-family: var(--font-display);
+  font-weight: 900;
+  font-size: clamp(1.42rem, 3.1vw, 2.25rem);
+  line-height: 1.42;
+  margin: 0 0 0.75rem;
+  overflow-wrap: anywhere;
+}
+
+.quizzes-main-sub {
+  font-size: clamp(0.95rem, 1.6vw, 1.08rem);
+  color: var(--text-muted);
+  font-weight: 500;
+  margin: 0;
+}
+
+.quizzes-stats-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+@media (min-width: 640px) {
+  .quizzes-stats-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+@media (min-width: 920px) {
+  .quizzes-stats-grid {
+    grid-template-columns: repeat(5, 1fr);
+  }
+}
+
+.quiz-stat-card {
+  text-align: center;
+  padding: 1rem 0.9rem;
+}
+
+.quiz-stat-card strong {
+  display: block;
+}
+
+.quiz-stat-label {
+  display: block;
+  margin-top: 0.2rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.quizzes-body-section {
+  padding-top: 2.25rem;
+  padding-bottom: 3.75rem;
+}
+
+.quizzes-tools-panel {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  padding: 1.15rem;
+  box-shadow: var(--shadow-sm);
+  margin-bottom: 1.15rem;
+}
+
+@media (min-width: 640px) {
+  .quizzes-tools-panel {
+    padding: 1.35rem 1.5rem;
+  }
+}
+
+.quizzes-tools-row {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.75rem;
+}
+
+@media (min-width: 780px) {
+  .quizzes-tools-row {
+    grid-template-columns: 2fr 1fr 1fr;
+  }
+}
+
+.quiz-search-wrap {
+  position: relative;
+  width: 100%;
+}
+
+.quiz-search-input,
+.quiz-select {
+  width: 100%;
+  min-height: 2.95rem;
+  border-radius: var(--radius-md);
+  border: 1.5px solid var(--border-strong);
+  background-color: var(--bg-surface-subtle);
+  color: var(--text-ink);
+  font-family: inherit;
+  font-size: 0.96rem;
+  font-weight: 500;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.quiz-search-input {
+  padding: 0.7rem 2.55rem 0.7rem 2.3rem;
+}
+
+.quiz-search-input::-webkit-search-cancel-button {
+  -webkit-appearance: none;
+  appearance: none;
+  display: none;
+}
+
+.quiz-select {
+  padding: 0.65rem 0.9rem;
+  cursor: pointer;
+}
+
+.quiz-select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.quiz-search-input:focus,
+.quiz-select:focus {
+  outline: none;
+  border-color: var(--emerald-text);
+  background-color: var(--bg-surface);
+}
+
+.level-jump-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+  margin-top: 0.95rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid var(--border-sand);
+}
+
+.level-jump-chip {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.25rem;
+  padding: 0.32rem 0.75rem;
+  border-radius: var(--radius-sm);
+  background-color: var(--bg-parchment);
+  border: 1px solid var(--border-sand);
+  color: var(--text-ink);
+  font-size: 0.79rem;
+  font-weight: 700;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.level-jump-chip:hover {
+  border-color: var(--emerald-text);
+  background-color: var(--emerald-soft);
+  color: var(--emerald-text);
+}
+
+.level-jump-chip.is-soon {
+  color: var(--text-subtle);
+  border-style: dashed;
+}
+
+.quizzes-results-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  margin-bottom: 1.1rem;
+  padding-inline: 0.2rem;
+}
+
+.quizzes-count-text {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--text-muted);
+}
+
+.quizzes-results-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.quiz-action-link {
+  min-height: 2.5rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background-color: var(--bg-surface);
+  color: var(--emerald-text);
+  font-weight: 700;
+  font-size: 0.84rem;
+  cursor: pointer;
+  transition: background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.quiz-action-link:hover {
+  background-color: var(--emerald-soft);
+  border-color: var(--emerald-text);
+}
+
+/* شجرة الفهرس الهرمية: المستويات -> المقررات -> المسابقات */
+.quizzes-hierarchy {
+  display: flex;
+  flex-direction: column;
+  gap: 1.15rem;
+}
+
+.quiz-level-block {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-xl);
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  scroll-margin-top: 5.2rem;
+}
+
+.quiz-level-summary,
+.quiz-course-summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+}
+
+.quiz-level-summary::-webkit-details-marker,
+.quiz-course-summary::-webkit-details-marker {
+  display: none;
+}
+
+.quiz-level-summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  min-height: 3.6rem;
+  padding: 1rem 1.2rem;
+  background-color: var(--bg-surface-subtle);
+  border-bottom: 1px solid transparent;
+  transition: background-color 0.18s ease;
+}
+
+.quiz-level-block[open] > .quiz-level-summary {
+  border-bottom-color: var(--border-sand);
+}
+
+.quiz-level-summary:hover {
+  background-color: var(--bg-parchment);
+}
+
+.quiz-level-title-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  min-width: 0;
+}
+
+.quiz-level-heading {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: clamp(1.08rem, 2vw, 1.28rem);
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.quiz-level-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.level-count-badge {
+  padding: 0.28rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.summary-chevron {
+  display: inline-block;
+  font-size: 1rem;
+  color: var(--text-muted);
+  transition: transform 0.2s ease;
+}
+
+details:not([open]) > summary .summary-chevron {
+  transform: rotate(90deg);
+}
+
+.quiz-level-body {
+  padding: 0.9rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+}
+
+@media (min-width: 640px) {
+  .quiz-level-body {
+    padding: 1.15rem 1.25rem;
+  }
+}
+
+/* المقررات داخل كل مستوى */
+.quiz-course-block {
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-lg);
+  background-color: var(--bg-ivory);
+  overflow: hidden;
+}
+
+.quiz-course-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  min-height: 3.15rem;
+  padding: 0.75rem 1rem;
+  background-color: var(--bg-surface);
+  transition: background-color 0.18s ease;
+}
+
+.quiz-course-block[open] > .quiz-course-summary {
+  border-bottom: 1px solid var(--border-sand);
+}
+
+.quiz-course-summary:hover {
+  background-color: var(--bg-surface-subtle);
+}
+
+.quiz-course-name-wrap {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-width: 0;
+}
+
+.course-folder-dot {
+  width: 0.65rem;
+  height: 0.65rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.quiz-course-heading {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.98rem;
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+
+.quiz-course-meta {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.course-count-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--bg-parchment);
+  color: var(--text-muted);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+/* قائمة بطاقات المسابقات المرتبة برقم الدرس */
+.quiz-cards-list {
+  padding: 0.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+@media (min-width: 640px) {
+  .quiz-cards-list {
+    padding: 0.95rem 1rem;
+  }
+}
+
+.quiz-card {
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-sand);
+  border-radius: var(--radius-md);
+  padding: 0.9rem 1rem;
+  box-shadow: var(--shadow-sm);
+  content-visibility: auto;
+  contain-intrinsic-size: auto 128px;
+}
+
+.quiz-card-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.quiz-grade-badge {
+  background-color: var(--emerald);
+  color: #FFFFFF;
+  border-radius: 999px;
+  padding: 0.18rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.quiz-course-badge {
+  background-color: var(--bg-parchment);
+  color: var(--text-muted);
+  border: 1px solid var(--border-sand);
+  border-radius: 999px;
+  padding: 0.16rem 0.7rem;
+  font-size: 0.76rem;
+  font-weight: 700;
+  max-width: 100%;
+  overflow-wrap: anywhere;
+}
+
+.quiz-card-title {
+  font-weight: 700;
+  font-size: 0.98rem;
+  line-height: 1.55;
+  color: var(--text-ink);
+  margin: 0.55rem 0 0.75rem;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+/* أزرار المنصات الثلاثة (Kahoot / Blooket / Gimkit) مصممة للمس المريح على الجوال */
+.quiz-card-btns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+
+@media (max-width: 359px) {
+  .quiz-card-btns {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (min-width: 600px) {
+  .quiz-card-btns {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.55rem;
+  }
+}
+
+.quiz-platform-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.85rem;
+  padding: 0.55rem 1.05rem;
+  border-radius: var(--radius-sm);
+  font-weight: 700;
+  font-size: 0.88rem;
+  text-align: center;
+  line-height: 1.25;
+  transition: transform 0.15s ease, filter 0.15s ease;
+}
+
+@media (min-width: 600px) {
+  .quiz-platform-btn {
+    min-width: 7.4rem;
+  }
+}
+
+.quiz-platform-btn.is-kahoot {
+  background-color: #46178F;
+  color: #FFFFFF;
+}
+
+.quiz-platform-btn.is-blooket {
+  background-color: #0BC2CF;
+  color: #063A3E;
+}
+
+.quiz-platform-btn.is-gimkit {
+  background-color: #5B21B6;
+  color: #FFFFFF;
+}
+
+.quiz-platform-btn.is-kahoot:hover,
+.quiz-platform-btn.is-blooket:hover,
+.quiz-platform-btn.is-gimkit:hover {
+  filter: brightness(1.08);
+  transform: translateY(-1px);
+}
+
+.quiz-platform-btn.is-off {
+  background-color: var(--bg-parchment);
+  color: var(--text-subtle);
+  border: 1px dashed var(--border-strong);
+  pointer-events: none;
+  cursor: default;
+}
+
+/* فروع المسار الثانوي والمستويات الفارغة («قريبًا») */
+.secondary-branches-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 0.6rem;
+}
+
+@media (min-width: 640px) {
+  .secondary-branches-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 960px) {
+  .secondary-branches-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.secondary-branch-card,
+.empty-level-soon {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface-subtle);
+  border: 1px dashed var(--border-strong);
+}
+
+.secondary-branch-name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--text-ink);
+  overflow-wrap: anywhere;
+}
+
+.soon-pill {
+  padding: 0.2rem 0.65rem;
+  border-radius: 999px;
+  background-color: var(--ochre-soft);
+  color: var(--ochre-text);
+  font-size: 0.76rem;
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.quizzes-attribution-note {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  font-weight: 600;
+  margin: 2.25rem 0 0;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after {
