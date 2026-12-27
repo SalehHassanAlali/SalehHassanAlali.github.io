@@ -28,7 +28,7 @@ jobs:
 
       - name: Checkout repository
         if: steps.check_key.outputs.configured == 'true'
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Fetch channel statistics via official YouTube Data API v3
         if: steps.check_key.outputs.configured == 'true'
